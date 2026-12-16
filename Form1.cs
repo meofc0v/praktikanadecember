@@ -10,6 +10,9 @@ namespace NotesApp
     {
         private readonly Database _db = new Database();
         private List<Note> _currentNotes = new List<Note>();
+        private StatusStrip statusStrip = null!;
+        private ToolStripStatusLabel lblClock = null!;
+        private System.Windows.Forms.Timer clockTimer = null!;
 
         private DataGridView dgvNotes = null!;
         private TextBox txtSearch = null!;
@@ -83,10 +86,10 @@ namespace NotesApp
             };
             cmbCategoryFilter.SelectedIndexChanged += (s, e) => LoadNotes();
 
-            var btnAddCat = new Button { Text = "+ Категория", Top = 62, Left = 5, Width = 95 };
+            var btnAddCat = new Button { Text = "+ Категория", Top = 62, Left = 5, Width = 95, Height = 28 };
             btnAddCat.Click += (s, e) => AddCategory();
 
-            var btnDelCat = new Button { Text = "Удалить", Top = 62, Left = 105, Width = 100 };
+            var btnDelCat = new Button { Text = "Удалить", Top = 62, Left = 105, Width = 100, Height = 28 };
             btnDelCat.Click += (s, e) => DeleteCategory();
 
             var lblTag = new Label { Text = "Тег:", Top = 100, Left = 5, Width = 200 };
@@ -99,10 +102,10 @@ namespace NotesApp
             };
             cmbTagFilter.SelectedIndexChanged += (s, e) => LoadNotes();
 
-            var btnAddTag = new Button { Text = "+ Тег", Top = 152, Left = 5, Width = 95 };
+            var btnAddTag = new Button { Text = "+ Тег", Top = 152, Left = 5, Width = 95, Height = 28 };
             btnAddTag.Click += (s, e) => AddTag();
 
-            var btnDelTag = new Button { Text = "Удалить", Top = 152, Left = 105, Width = 100 };
+            var btnDelTag = new Button { Text = "Удалить", Top = 152, Left = 105, Width = 100, Height = 28 };
             btnDelTag.Click += (s, e) => DeleteTag();
 
             chkPinnedOnly = new CheckBox { Text = "Только закреплённые", Top = 195, Left = 5, Width = 200 };
@@ -169,6 +172,19 @@ namespace NotesApp
             Controls.Add(split);
             Controls.Add(leftPanel);
             Controls.Add(topPanel);
+
+            statusStrip = new StatusStrip();
+            lblClock = new ToolStripStatusLabel("Системное время (Windows API): ...");
+            statusStrip.Items.Add(lblClock);
+            Controls.Add(statusStrip);
+
+            clockTimer = new System.Windows.Forms.Timer { Interval = 1000 };
+            clockTimer.Tick += (s, e) =>
+            {
+                lblClock.Text = "Системное время (Windows API): " +
+                                WindowsApiTime.GetSystemDateTime().ToString("dd.MM.yyyy HH:mm:ss");
+            };
+            clockTimer.Start();
         }
 
         private void LoadFilters()

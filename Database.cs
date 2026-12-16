@@ -185,13 +185,16 @@ namespace NotesApp
             conn.Open();
             using var tx = conn.BeginTransaction();
 
+            DateTime now = WindowsApiTime.GetSystemDateTime();
+
             using (var cmd = new NpgsqlCommand(@"
-                INSERT INTO notes(title, content, category_id, updated_at)
-                VALUES (@t, @c, @cat, NOW()) RETURNING id", conn, tx))
+        INSERT INTO notes(title, content, category_id, created_at, updated_at)
+        VALUES (@t, @c, @cat, @now, @now) RETURNING id", conn, tx))
             {
                 cmd.Parameters.AddWithValue("@t", note.Title);
                 cmd.Parameters.AddWithValue("@c", note.Content);
                 cmd.Parameters.AddWithValue("@cat", (object?)note.CategoryId ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@now", now);
                 note.Id = (int)cmd.ExecuteScalar()!;
             }
 
@@ -213,14 +216,17 @@ namespace NotesApp
             conn.Open();
             using var tx = conn.BeginTransaction();
 
+            DateTime now = WindowsApiTime.GetSystemDateTime();
+
             using (var cmd = new NpgsqlCommand(@"
-                UPDATE notes
-                SET title = @t, content = @c, category_id = @cat, updated_at = NOW()
-                WHERE id = @id", conn, tx))
+        UPDATE notes
+        SET title = @t, content = @c, category_id = @cat, updated_at = @now
+        WHERE id = @id", conn, tx))
             {
                 cmd.Parameters.AddWithValue("@t", note.Title);
                 cmd.Parameters.AddWithValue("@c", note.Content);
                 cmd.Parameters.AddWithValue("@cat", (object?)note.CategoryId ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@now", now);
                 cmd.Parameters.AddWithValue("@id", note.Id);
                 cmd.ExecuteNonQuery();
             }
