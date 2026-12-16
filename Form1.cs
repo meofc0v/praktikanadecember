@@ -37,26 +37,26 @@ namespace NotesApp
             var topPanel = new FlowLayoutPanel
             {
                 Dock = DockStyle.Top,
-                Height = 45,
+                Height = 55,
                 Padding = new Padding(5)
             };
 
-            var btnNew = new Button { Text = "Новая", Width = 90 };
+            var btnNew = new Button { Text = "Новая", Width = 90, Height = 34 };
             btnNew.Click += (s, e) => CreateNote();
 
-            var btnEdit = new Button { Text = "Редактировать", Width = 120 };
+            var btnEdit = new Button { Text = "Редактировать", Width = 120, Height = 34 };
             btnEdit.Click += (s, e) => EditSelectedNote();
 
-            var btnPin = new Button { Text = "Закрепить/Открепить", Width = 160 };
+            var btnPin = new Button { Text = "Закрепить/Открепить", Width = 160, Height = 34 };
             btnPin.Click += (s, e) => TogglePin();
 
-            var btnTrash = new Button { Text = "В корзину / Восстановить", Width = 190 };
+            var btnTrash = new Button { Text = "В корзину / Восстановить", Width = 190, Height = 34 };
             btnTrash.Click += (s, e) => ToggleTrash();
 
-            var btnDelete = new Button { Text = "Удалить навсегда", Width = 130 };
+            var btnDelete = new Button { Text = "Удалить навсегда", Width = 130, Height = 34 };
             btnDelete.Click += (s, e) => DeletePermanently();
 
-            var btnEmptyTrash = new Button { Text = "Очистить корзину", Width = 140 };
+            var btnEmptyTrash = new Button { Text = "Очистить корзину", Width = 140, Height = 34 };
             btnEmptyTrash.Click += (s, e) => EmptyTrash();
 
             topPanel.Controls.AddRange(new Control[]
