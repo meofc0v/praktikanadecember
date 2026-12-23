@@ -1,6 +1,4 @@
-﻿using System.Windows.Forms;
-
-namespace NotesApp
+﻿namespace NotesApp
 {
     public partial class Form3 : Form
     {
@@ -9,6 +7,32 @@ namespace NotesApp
             InitializeComponent();
             LoadReminders();
             LoadDiary();
+
+            // подпись с временем внизу
+            Label lblTime = new Label();
+            lblTime.Location = new System.Drawing.Point(20, 545);
+            lblTime.Size = new System.Drawing.Size(300, 20);
+            lblTime.Name = "lblTime";
+            lblTime.Text = "Время: " + WinApi.GetTimeString();
+            this.Controls.Add(lblTime);
+
+            // таймер обновления каждую секунду
+            System.Windows.Forms.Timer clockTimer = new System.Windows.Forms.Timer();
+            clockTimer.Interval = 1000;
+            clockTimer.Tick += OnClockTick;
+            clockTimer.Start();
+        }
+
+        // обновление часов
+        private void OnClockTick(object sender, EventArgs e)
+        {
+            foreach (Control c in this.Controls)
+            {
+                if (c.Name == "lblTime")
+                {
+                    c.Text = "Время: " + WinApi.GetTimeString();
+                }
+            }
         }
 
         // загрузка таблицы напоминаний
