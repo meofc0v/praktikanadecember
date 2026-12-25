@@ -46,23 +46,24 @@ users 1:N diary
 ## Структура проекта
 ```
 NotesApp/
-├── Program.cs
-├── Database.cs
-├── Logger.cs
-├── FileSaver.cs
-├── Crypto.cs
-├── Auth.cs
-├── Reminders.cs
-├── Diary.cs
-├── ReminderTimer.cs
-├── ApiServer.cs
-├── Form1.cs
-├── Form2.cs
-├── Form3.cs
+├── Program.cs        (точка входа, запуск БД, API, таймера, окна)
+├── Database.cs       (подключение к PostgreSQL, создание таблиц)
+├── Logger.cs         (логи в app.log)
+├── FileSaver.cs      (дублирование в data.txt)
+├── Crypto.cs         (SHA256 для паролей, AES для дневника)
+├── Auth.cs           (регистрация и вход)
+├── Reminders.cs      (добавление, получение, выполнено, удаление напоминаний)
+├── Diary.cs          (добавление, получение, удаление дневника)
+├── ReminderTimer.cs  (таймер каждые 30 сек, MessageBox)
+├── ApiServer.cs      (API на localhost:5001, JSON)
+├──WinAPI.cs          (GetLocalTime из kernel32.dll, часы)
+├── Form1.cs          (окно входа)
+├── Form2.cs          (окно регистрации)
+├── Form3.cs          (главное окно: вкладки «Напоминания» и «Дневник»)
 └── bin/Debug/net8.0-windows/
-    ├── NotesApp.exe
-    ├── app.log
-    └── data.txt
+    ├── NotesApp.exe   (исполняемый файл)
+    ├── app.log        (логи)
+    └── data.txt       (дублирование действий)
 ```
 
     
@@ -129,9 +130,12 @@ GET http://localhost:5001/api/reminders
 ![API](screenshots/api_json.png)
 
 
+## Видео-демонстрация
+
+[Смотреть видео на YouTube](https://youtu.be/LcwOw9mlNQs)
+
 ## Студенты
 
-- Шадрин
-- Осогосток
-- Дайана (Чорду)
-
+- Шадрин Дмитрий
+- Осогосток Богдан
+- Чорду Дайана
